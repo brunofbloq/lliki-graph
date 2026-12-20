@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/favicon.svg" alt="lliki-g logo" width="96" height="96"></p>
+
 # lliki-graph
 
 Terminal graph visualizer for index-linked wiki trees. It reads the wiki of a
