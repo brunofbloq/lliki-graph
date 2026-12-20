@@ -15,6 +15,19 @@ Part of the lliki project:
 - [brunofbloq/lliki](https://github.com/brunofbloq/lliki): a local, human-readable repository wiki that helps coding agents keep context and continuity.
 - [brunofbloq/lliki-website](https://github.com/brunofbloq/lliki-website): the landing page, live at <https://brunofbloq.github.io/lliki-website/>.
 
+## Demo
+
+Rotating 3D view of the [lliki](https://github.com/brunofbloq/lliki) repository's own wiki (60 nodes, 62 links):
+
+![Animated 3D demo of lliki-graph](docs/assets/demo-3d.gif)
+
+| 3D view | 2D view |
+| --- | --- |
+| ![3D graph](docs/assets/graph-3d.png) | ![2D graph](docs/assets/graph-2d.png) |
+
+The images are rendered headlessly from the same cell grid the TUI draws:
+`python scripts/render_demo.py path/to/repo docs/assets` (needs `pip install pillow`).
+
 ## Install
 
 Requires Python 3.9 or newer.
@@ -57,6 +70,21 @@ Options: `--width`, `--height` (size of the `--print` frame, default 120x40) and
 
 In the markdown viewer: `f` searches (`Enter` keeps the highlights and returns to reading),
 `Esc` clears an open search or returns to the graph, `j`/`k` or arrows scroll.
+
+## How it works
+
+1. **Discover.** `wiki.py` starts at `wiki/wiki-index.md`, reads its `[[wikilinks]]` (code blocks are ignored) and
+   expands every `*-index.md` it finds, breadth first. Any other page is a leaf. Cycles and duplicate links collapse.
+   Links that point to missing files are drawn as red `missing` nodes. Links that escape the wiki directory, including
+   through symlinks, are reported as `outside` and never read.
+2. **Lay out.** `layout.py` runs a seeded Fruchterman-Reingold force layout, with extra pull between pages of the
+   same folder so each folder forms a colored cluster. The root index sits at the origin, and the same `--seed` always
+   gives the same picture.
+3. **Render.** `view.py` projects nodes to the screen: flat in 2D, or rotated by yaw and pitch with perspective and
+   depth shading in 3D. `render.py` draws nodes, edges and labels into a grid of colored text cells. The 3D view is
+   pure CPU math, which is why no GPU is needed.
+4. **Interact.** `app.py` shows that grid in a Textual app and handles keys and mouse. Opening a node shows its
+   markdown in `viewer.py`. `--print` and `--json` skip the UI and use the same grid and graph.
 
 ## Develop and test locally
 
