@@ -110,6 +110,8 @@ Layout: `lliki_graph/` is the package (`wiki.py` parses the wiki, `layout.py` pl
 
 ## Contributing
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide. In short:
+
 1. Open an issue to discuss larger changes.
 2. Fork, then create a branch from `main`.
 3. Keep changes small and focused, and add or update tests under `test/`.
@@ -124,6 +126,10 @@ If you use a coding agent, read [`AGENTS.md`](AGENTS.md) first. Do not commit se
 Releases go to (Test)PyPI through `.github/workflows/publish-testpypi.yml`. Bump `version` in
 `pyproject.toml`, then run the workflow from the Actions tab or push a `v*` tag. It uses PyPI
 Trusted Publishing, so no API token is stored in the repo.
+
+## License and security
+
+[MIT](LICENSE). Report vulnerabilities privately, see [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Knowledge base
 

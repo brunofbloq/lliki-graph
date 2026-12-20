@@ -8,11 +8,25 @@ version = "0.1.0"
 description = "Terminal graph visualizer (2D and text-mode 3D) for index-linked wiki trees, built on Textual"
 readme = "README.md"
 requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "brunofbloq"}]
+keywords = ["wiki", "graph", "tui", "textual", "markdown", "obsidian", "visualization"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Documentation",
+  "Topic :: Utilities",
+]
 dependencies = ["textual>=8.0,<9"]
 
 [project.urls]
 Homepage = "https://brunofbloq.github.io/lliki-website/"
 Repository = "https://github.com/brunofbloq/lliki-graph"
+Issues = "https://github.com/brunofbloq/lliki-graph/issues"
+Changelog = "https://github.com/brunofbloq/lliki-graph/blob/main/CHANGELOG.md"
 Lliki = "https://github.com/brunofbloq/lliki"
 Website = "https://github.com/brunofbloq/lliki-website"
 

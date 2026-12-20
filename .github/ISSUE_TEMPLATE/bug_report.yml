@@ -1,0 +1,26 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: A minimal wiki layout or command line helps a lot. Do not paste secrets.
+  - type: input
+    id: version
+    attributes:
+      label: lliki-graph version
+      description: Output of `pip show lliki-graph`
+  - type: input
+    id: env
+    attributes:
+      label: OS, terminal and Python version
+      placeholder: Windows 11, Windows Terminal, Python 3.13
