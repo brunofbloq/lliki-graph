@@ -1,3 +1,11 @@
 node_modules/
 dist/
+build/
+*.egg-info/
+__pycache__/
 .slim/deepwork/
+
+# Lliki local LLM handover state
+/wiki/tasks/scratchpad.md
+# Lliki generated task backups
+/wiki/tasks/.backup/

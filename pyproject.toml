@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lliki-graph"
+version = "0.1.0"
+description = "Terminal graph visualizer (2D and text-mode 3D) for index-linked wiki trees, built on Textual"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["textual>=8.0,<9"]
+
+[project.urls]
+Homepage = "https://brunofbloq.github.io/lliki-website/"
+Repository = "https://github.com/brunofbloq/lliki-graph"
+Lliki = "https://github.com/brunofbloq/lliki"
+Website = "https://github.com/brunofbloq/lliki-website"
+
+[project.scripts]
+lliki-graph = "lliki_graph.cli:main"
+
+[tool.setuptools]
+packages = ["lliki_graph"]

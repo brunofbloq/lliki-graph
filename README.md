@@ -1,0 +1,106 @@
+# lliki-graph
+
+Terminal graph visualizer for index-linked wiki trees. It reads the wiki of a
+[lliki](https://github.com/brunofbloq/lliki) repository, starting at
+`wiki/wiki-index.md` (any `*-index.md` is expanded), and shows the pages and
+their links as an interactive graph. Built on [Textual](https://textual.textualize.io/).
+
+- **2D and 3D views.** The 3D view is a CPU projection drawn with text cells, so it needs no GPU.
+- **Markdown viewer.** Open a node's page in the terminal, with in-page search.
+- **Search, pan, zoom, rotate** with keyboard or mouse.
+- **Scriptable output.** `--print` renders one static frame and `--json` dumps the graph, so both work without a TTY.
+
+Part of the lliki project:
+
+- [brunofbloq/lliki](https://github.com/brunofbloq/lliki): a local, human-readable repository wiki that helps coding agents keep context and continuity.
+- [brunofbloq/lliki-website](https://github.com/brunofbloq/lliki-website): the landing page, live at <https://brunofbloq.github.io/lliki-website/>.
+
+## Install
+
+Requires Python 3.9 or newer.
+
+```sh
+pip install lliki-graph
+```
+
+To try a pre-release from TestPyPI (Textual is not hosted there, so keep PyPI as the extra index):
+
+```sh
+pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ lliki-graph
+```
+
+## Usage
+
+```sh
+lliki-graph                 # graph of ./wiki (interactive on a terminal, 3D by default)
+lliki-graph path/to/repo    # repo root containing wiki/, or the wiki directory itself
+lliki-graph --2d            # start in the flat 2D view
+lliki-graph --print         # one static 2D frame on stdout
+lliki-graph --json          # discovered graph as JSON
+```
+
+Options: `--width`, `--height` (size of the `--print` frame, default 120x40) and `--seed` (layout seed, default 42).
+`python -m lliki_graph` works too.
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift+Tab` | select next / previous node |
+| arrows, `h j k l` | pan |
+| `+` `-`, mouse wheel | zoom |
+| `f` | search |
+| `0` | fit the graph to the screen |
+| click, drag | select, pan (rotate in 3D) |
+| click selected node, or `o` | open its markdown |
+| `v` | toggle 3D / 2D |
+| `a` `d` `w` `s`, `r` | rotate / reset rotation (3D) |
+| `q` | quit |
+
+In the markdown viewer: `f` searches (`Enter` keeps the highlights and returns to reading),
+`Esc` clears an open search or returns to the graph, `j`/`k` or arrows scroll.
+
+## Develop and test locally
+
+```sh
+git clone https://github.com/brunofbloq/lliki-graph.git
+cd lliki-graph
+python -m venv .venv
+. .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip build
+python -m pip install -e .
+
+python -m unittest discover -s test -v   # run the test suite
+python -m build --wheel                  # build the wheel into dist/
+python test/smoke_wheel.py               # check that the built wheel installs and runs
+```
+
+CI (`.github/workflows/wheels.yml`) runs the same steps on Windows, Linux and macOS with Python 3.9 and 3.13.
+
+Layout: `lliki_graph/` is the package (`wiki.py` parses the wiki, `layout.py` places nodes,
+`render.py` and `view.py` draw and hold view state, `app.py` and `viewer.py` are the Textual UI,
+`cli.py` is the entry point). Tests are in `test/`. Project knowledge lives in `wiki/`; start at
+[`wiki/wiki-index.md`](wiki/wiki-index.md).
+
+## Contributing
+
+1. Open an issue to discuss larger changes.
+2. Fork, then create a branch from `main`.
+3. Keep changes small and focused, and add or update tests under `test/`.
+4. Run `python -m unittest discover -s test -v` and make sure it passes.
+5. Open a pull request describing what changed and why. CI must be green.
+
+If you use a coding agent, read [`AGENTS.md`](AGENTS.md) first. Do not commit secrets, tokens or local state
+(for example `wiki/tasks/scratchpad.md`, which is git-ignored).
+
+## Publishing
+
+Releases go to (Test)PyPI through `.github/workflows/publish-testpypi.yml`. Bump `version` in
+`pyproject.toml`, then run the workflow from the Actions tab or push a `v*` tag. It uses PyPI
+Trusted Publishing, so no API token is stored in the repo.
+
+## Knowledge base
+
+- [Knowledge base](wiki/wiki-index.md)
+- [Documentation](wiki/docs/docs-index.md)
+- [Technical decisions](wiki/decisions.md)
+- [Lessons learned](wiki/lessons_learned.md)
+- [Development tasks](wiki/tasks/tasks-index.md)
