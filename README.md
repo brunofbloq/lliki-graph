@@ -12,10 +12,6 @@ their links as an interactive graph. Built on [Textual](https://textual.textuali
 - **Search, pan, zoom, rotate** with keyboard or mouse.
 - **Scriptable output.** `--print` renders one static frame and `--json` dumps the graph, so both work without a TTY.
 
-Part of the lliki project:
-
-- [brunofbloq/lliki](https://github.com/brunofbloq/lliki): a local, human-readable repository wiki that helps coding agents keep context and continuity.
-- [brunofbloq/lliki-website](https://github.com/brunofbloq/lliki-website): the landing page, live at <https://brunofbloq.github.io/lliki-website/>.
 
 ## Demo
 
@@ -75,6 +71,7 @@ In the markdown viewer: `f` searches (`Enter` keeps the highlights and returns t
 
 ## How it works
 
+
 1. **Discover.** `wiki.py` starts at `wiki/wiki-index.md`, reads its `[[wikilinks]]` (code blocks are ignored) and
    expands every `*-index.md` it finds, breadth first. Any other page is a leaf. Cycles and duplicate links collapse.
    Links that point to missing files are drawn as red `missing` nodes. Links that escape the wiki directory, including
@@ -87,6 +84,11 @@ In the markdown viewer: `f` searches (`Enter` keeps the highlights and returns t
    pure CPU math, which is why no GPU is needed.
 4. **Interact.** `app.py` shows that grid in a Textual app and handles keys and mouse. Opening a node shows its
    markdown in `viewer.py`. `--print` and `--json` skip the UI and use the same grid and graph.
+
+
+Part of the lliki project:
+- [brunofbloq/lliki](https://github.com/brunofbloq/lliki): a local, human-readable repository wiki that helps coding agents keep context and continuity.
+
 
 ## Develop and test locally
 
